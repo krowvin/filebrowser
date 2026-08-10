@@ -25,6 +25,23 @@ filebrowser config set --branding.name "My Name" \
 >
 > If you are using Docker, you need to mount a volume with the `branding` directory in order for it to be accessible from within the container.
 
+### Header Links
+
+Operators can add up to ten links to the application header. Links open in a new browser tab and must use an absolute HTTP or HTTPS URL. Configure them as a JSON array with `label` and `url` properties:
+
+```sh
+filebrowser config set --headerLinks '[{"label":"Home","url":"http://charlie.lan"},{"label":"Cache Monitor","url":"http://cache.charlie.lan"}]'
+```
+
+For containers, the same setting can be supplied at runtime through `FB_HEADER_LINKS`:
+
+```yaml
+environment:
+  FB_HEADER_LINKS: '[{"label":"Home","url":"http://charlie.lan"}]'
+```
+
+An empty array removes all configured header links.
+
 ### Custom Icons
 
 To replace the default logotype and favicons, you need to create an `img` directory under the branding directory. The structure of this directory must mimic the one from the [default logotypes](https://github.com/filebrowser/filebrowser/tree/master/frontend/public/img):

@@ -113,6 +113,7 @@ func addServerFlags(flags *pflag.FlagSet) {
 	flags.Bool("disableTypeDetectionByHeader", false, "disables type detection by reading file headers")
 	flags.Bool("disableImageResolutionCalc", false, "disables image resolution calculation by reading image files")
 	flags.Bool("followExternalSymlinks", false, "follow symlinks whose target is outside the user scope (unsafe)")
+	flags.String("headerLinks", "", `header links as JSON, for example [{"label":"Home","url":"https://example.com"}]`)
 }
 
 var rootCmd = &cobra.Command{
@@ -364,6 +365,13 @@ func getServerSettings(v *viper.Viper, st *storage.Storage) (*settings.Server, e
 		server.FollowExternalSymlinks = v.GetBool("followExternalSymlinks")
 	}
 
+	if v.IsSet("headerLinks") {
+		server.HeaderLinks, err = settings.ParseHeaderLinks(v.GetString("headerLinks"))
+		if err != nil {
+			return nil, err
+		}
+	}
+
 	if isAddrSet && isSocketSet {
 		return nil, errors.New("--socket flag cannot be used with --address, --port, --key nor --cert")
 	}
@@ -490,6 +498,10 @@ func quickSetup(v *viper.Viper, s *storage.Storage) error {
 		TypeDetectionByHeader:  !v.GetBool("disableTypeDetectionByHeader"),
 		ImageResolutionCal:     !v.GetBool("disableImageResolutionCalc"),
 		FollowExternalSymlinks: v.GetBool("followExternalSymlinks"),
+	}
+	ser.HeaderLinks, err = settings.ParseHeaderLinks(v.GetString("headerLinks"))
+	if err != nil {
+		return err
 	}
 
 	err = s.Settings.SaveServer(ser)

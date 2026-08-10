@@ -12,6 +12,22 @@
     <slot />
 
     <div
+      v-if="headerLinks.length"
+      class="header-links"
+      aria-label="External links"
+    >
+      <a
+        v-for="link in headerLinks"
+        :key="`${link.label}:${link.url}`"
+        :href="link.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        :title="link.label"
+        >{{ link.label }}</a
+      >
+    </div>
+
+    <div
       id="dropdown"
       :class="{ active: layoutStore.currentPromptName === 'more' }"
     >
@@ -37,7 +53,7 @@
 <script setup lang="ts">
 import { useLayoutStore } from "@/stores/layout";
 
-import { logoURL } from "@/utils/constants";
+import { headerLinks, logoURL } from "@/utils/constants";
 
 import Action from "@/components/header/Action.vue";
 import { computed, useSlots } from "vue";
