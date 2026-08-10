@@ -1,14 +1,12 @@
-> [!WARNING]
-> 
-> **File Browser is archived on 2026-09-01**. The last planned release has already shipped. There will be no further releases, bug fixes, or security fixes.   
+> [!NOTE]
+>
+> This is an independently maintained fork of File Browser. It is not affiliated with or endorsed by the original File Browser maintainers. I forked the project for my own use as part of a local LAN party setup and maintain this version according to the needs of that environment.
 
 <p align="center">
   <img src="./branding/banner.png" width="550"/>
 </p>
 
 File Browser provides a file managing interface within a specified directory and it can be used to upload, delete, preview and edit your files. It is a **create-your-own-cloud**-kind of software where you can just install it on your server, direct it to a path and access your files through a nice web interface.
-
-**Background:** [Goodbye File Browser, for Real This Time](https://hacdias.com/2026/07/28/filebrowser/), July 2026.
 
 ## Security
 
