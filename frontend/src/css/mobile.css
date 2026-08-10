@@ -145,6 +145,15 @@
   header img {
     display: none;
   }
+  header .header-links {
+    gap: 0.2em;
+    margin: 0 0.2em;
+  }
+  header .header-links a {
+    max-width: 6.5em;
+    padding: 0.4em;
+    font-size: 0.85em;
+  }
   #listing {
     margin-bottom: 5em;
   }

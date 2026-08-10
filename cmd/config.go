@@ -230,6 +230,8 @@ func printSettings(ser *settings.Server, set *settings.Settings, auther auth.Aut
 	fmt.Fprintf(w, "\tResize Preview:\t%t\n", ser.ResizePreview)
 	fmt.Fprintf(w, "\tType Detection by Header:\t%t\n", ser.TypeDetectionByHeader)
 	fmt.Fprintf(w, "\tFollow External Symlinks:\t%t\n", ser.FollowExternalSymlinks)
+	headerLinks, _ := json.Marshal(ser.HeaderLinks)
+	fmt.Fprintf(w, "\tHeader Links:\t%s\n", headerLinks)
 
 	fmt.Fprintln(w, "\nTUS:")
 	fmt.Fprintf(w, "\tChunk size:\t%d\n", set.Tus.ChunkSize)
@@ -316,6 +318,12 @@ func getSettings(flags *pflag.FlagSet, set *settings.Settings, ser *settings.Ser
 			ser.ImageResolutionCal = !ser.ImageResolutionCal
 		case "followExternalSymlinks":
 			ser.FollowExternalSymlinks, err = flags.GetBool(flag.Name)
+		case "headerLinks":
+			var value string
+			value, err = flags.GetString(flag.Name)
+			if err == nil {
+				ser.HeaderLinks, err = settings.ParseHeaderLinks(value)
+			}
 
 		// Settings flags from [addConfigFlags]
 		case "signup":

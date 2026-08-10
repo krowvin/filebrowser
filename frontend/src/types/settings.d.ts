@@ -36,6 +36,11 @@ interface SettingsBranding {
   color: string;
 }
 
+interface HeaderLink {
+  label: string;
+  url: string;
+}
+
 interface SettingsTus {
   chunkSize: number;
   retryCount: number;

@@ -59,3 +59,22 @@ func TestGetSettingsFollowExternalSymlinks(t *testing.T) {
 		t.Error("expected FollowExternalSymlinks to be persisted as true")
 	}
 }
+
+func TestGetSettingsHeaderLinks(t *testing.T) {
+	flags := pflag.NewFlagSet("test", pflag.ContinueOnError)
+	addConfigFlags(flags)
+
+	value := `[{"label":"Home","url":"http://charlie.lan"}]`
+	if err := flags.Parse([]string{"--headerLinks", value}); err != nil {
+		t.Fatal(err)
+	}
+
+	set := &settings.Settings{AuthMethod: auth.MethodJSONAuth}
+	ser := &settings.Server{}
+	if _, err := getSettings(flags, set, ser, &auth.JSONAuth{}, false); err != nil {
+		t.Fatal(err)
+	}
+	if len(ser.HeaderLinks) != 1 || ser.HeaderLinks[0].Label != "Home" {
+		t.Fatalf("unexpected header links: %#v", ser.HeaderLinks)
+	}
+}

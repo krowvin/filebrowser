@@ -50,6 +50,31 @@ header .action span {
   display: none;
 }
 
+header .header-links {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  margin: 0 0.5em;
+}
+
+header .header-links a {
+  max-width: 12em;
+  overflow: hidden;
+  padding: 0.45em 0.65em;
+  border: 1px solid var(--divider);
+  border-radius: 0.3em;
+  color: var(--textPrimary);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+header .header-links a:hover,
+header .header-links a:focus-visible {
+  background: var(--surfaceSecondary);
+  border-color: var(--borderPrimary);
+}
+
 header > div div {
   vertical-align: middle;
   position: relative;
